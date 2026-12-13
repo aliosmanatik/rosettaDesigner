@@ -47,8 +47,6 @@ Uygulama tek bir HTML dosyasıdır (`index.html`); derleme, sunucu ya da paket y
 | GitHub Pages | Depoyu yükleyin → *Settings → Pages* → kaynak olarak ana dalı seçin → `https://kullanici.github.io/depo/` |
 | Herhangi bir statik sunucu | `index.html` ile birlikte `rosetta designer.png` dosyasını aynı klasöre koyun |
 
-> README'deki ekran görüntüsünün görünmesi için `rosetta designer.png` dosyası `README.md` ile aynı klasörde olmalıdır. Dosya adında boşluk olduğundan, isterseniz `rosetta-designer.png` olarak yeniden adlandırıp README'deki bağlantıyı da güncelleyebilirsiniz.
-
 Modern bir tarayıcı (Chrome, Edge, Firefox, Safari güncel sürümleri) yeterlidir.
 
 ## Arayüz ve özellikler
@@ -272,4 +270,4 @@ Eski sürümlerin 16 renkli projeleri açılırken yeni 21'li palete eşlenir.
 
 ## Lisans
 
-Bu depo için bir lisans seçip buraya ekleyin (örn. MIT).
+MIT
