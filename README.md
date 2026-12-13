@@ -37,16 +37,6 @@ Gerçek rozetalar, ince ahşap çıtaların bir **a × b matris** halinde birle�
 - Matrisin **satırları** halkanın yarıçap yönüne (üst satır dış kenara bakar), **sütunları** halkanın çevresine karşılık gelir.
 - Matris halka boyunca tekrar eder; gitar sapının olduğu yerde ayarlanabilir bir **sap boşluğu** halkayı keser.
 
-```
-          sap (↑)
-        ___________
-      /   boşluk    \          Dış şerit   (üst)
-     |   .--------.  |         Desen       (orta)
-     |  |  ring   | |          İç şerit    (alt)
-      \  '--------'  /
-        ‾‾‾‾‾‾‾‾‾‾‾‾
-```
-
 ## Çalıştırma
 
 Uygulama tek bir HTML dosyasıdır (`index.html`); derleme, sunucu ya da paket yüklemesi gerekmez.
