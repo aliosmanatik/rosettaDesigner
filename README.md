@@ -282,4 +282,4 @@ Eski sürümlerin 16 renkli projeleri açılırken yeni 21'li palete eşlenir.
 
 ## Lisans
 
-Bu depo için bir lisans seçip buraya ekleyin (örn. MIT).
+MIT
