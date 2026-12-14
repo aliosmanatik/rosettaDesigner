@@ -5,7 +5,7 @@ Düz bir karo (ahşap çıta) matrisi çizersiniz; uygulama bu deseni halka üze
 
 > **English (short):** Rosetta Designer is a single-file, dependency-free web app for designing guitar rosette rings. You paint a flat grid of wood-strip tiles for the outer strip, the pattern and the inner strip; the app repeats it around a ring (with a neck gap), previews it with zoom/overlays, and exports a transparent, DPI-tagged PNG. Projects are saved/loaded as `.rosetta.json`. The UI is in Turkish.
 
-![Rosetta Designer ekran görüntüsü](rosetta%20designer.png)
+![Rosetta Designer ekran görüntüsü](rosetta%20designer.jpg)
 
 ---
 
@@ -46,6 +46,8 @@ Uygulama tek bir HTML dosyasıdır (`index.html`); derleme, sunucu ya da paket y
 | Yerel | `index.html` dosyasını tarayıcıda açın |
 | GitHub Pages | https://aliosmanatik.github.io/rosettaDesigner/ |
 | Herhangi bir statik sunucu | `index.html` ile birlikte `rosetta designer.png` dosyasını aynı klasöre koyun |
+
+> README'deki ekran görüntüsünün görünmesi için `rosetta designer.png` dosyası `README.md` ile aynı klasörde olmalıdır. Dosya adında boşluk olduğundan, isterseniz `rosetta-designer.png` olarak yeniden adlandırıp README'deki bağlantıyı da güncelleyebilirsiniz.
 
 Modern bir tarayıcı (Chrome, Edge, Firefox, Safari güncel sürümleri) yeterlidir.
 
@@ -159,7 +161,7 @@ Bir bölümde **Yükle**'ye basıp resim seçince bir ara pencere açılır:
 | **Palete çevrilmiş önizleme** | Sonucu gerçek palet renkleriyle gösterir |
 | **Uygula / İptal** | Onayda resmin son hâli matrise yazılır (geri alınabilir) |
 
-Resim, hücre sayısına göre küçültülür ve her hücre paletteki **en yakın renge** (şeffaf pikseller boş hücreye) çevrilir. **Kaydet** düğmesiyle kaydedilen desen PNG'sini aynı pencerede tekrar açabilirsiniz.
+Resim, hücre sayısına göre küçültülür ve her hücre paletteki **en yakın renge** (şeffaf pikseller boş hücreye) çevrilir. **Kaydet** düğmesiyle kaydedilen desen PNG'sini aynı pencerede tekrar açabilirsiniz. Onayladığınız resim, önizleme penceresindeki **Desen / Dış şerit / İç şerit** sekmelerinde palete çevrilmemiş hâliyle de görüntülenir.
 
 ## Geri al / ileri al
 
@@ -169,7 +171,16 @@ Resim, hücre sayısına göre küçültülür ve her hücre paletteki **en yak�
 
 ## Önizleme
 
-Sağda sabit boyutlu bir pencerede halkanın tamamı gösterilir; sap yönü yukarıdadır.
+Sağda sabit boyutlu bir pencere vardır; üstündeki sekmelerle iki görünüm arasında geçilir:
+
+| Sekme | Konum | İçerik |
+|---|---|---|
+| **Tasarım önizleme** | Solda (varsayılan) | Halkanın tamamı; ortadaki **sap yönü ▲** işareti sapın yukarıda olduğunu gösterir |
+| **Desen / Dış şerit / İç şerit** | Sağda | O bölüme **Yükle** ile eklenen resmin, resim penceresinde ayarlandıktan (ölçeklenip döndürüldükten ve kırpıldıktan) sonraki, **palet renklerine çevrilmemiş** hâli. Böylece tasarım yaparken özgün resmi de görebilirsiniz. Resim yüklenmemişse bir bilgi yazısı çıkar |
+
+Resim sekmelerinde yenileme, ızgara, yakınlaştırma gibi alt çubuk seçenekleri gizlenir; yalnızca **Tasarım önizleme** sekmesinde görünür. Gösterilen resim proje dosyasına da kaydedilir.
+
+**Tasarım önizleme** sekmesinin kontrolleri:
 
 | Kontrol | Açıklama |
 |---|---|
@@ -224,6 +235,7 @@ Dosya düz JSON'dur; kabaca şu alanları içerir:
 | `pal`, `tex`, `cur` | 21 renk, her rengin ahşap deseni, seçili renk |
 | `s.o`, `s.p`, `s.i` | Dış şerit, desen, iç şerit: `t`, `cols`, `rows`, `W`, `c` (hücre dizisi) |
 | `ov` | Izgara / Dilimler / Kesim açık-kapalı durumu ve ayarları |
+| `img` | Bölümlere yüklenen resimlerin ölçeklenmiş hâli (önizleme sekmeleri için, sıkıştırılmış görüntü verisi) |
 
 Eski sürümlerin 16 renkli projeleri açılırken yeni 21'li palete eşlenir.
 
@@ -270,4 +282,4 @@ Eski sürümlerin 16 renkli projeleri açılırken yeni 21'li palete eşlenir.
 
 ## Lisans
 
-MIT
+Bu depo için bir lisans seçip buraya ekleyin (örn. MIT).
