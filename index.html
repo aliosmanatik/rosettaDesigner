@@ -29,6 +29,7 @@ button.pr,button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 #pv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;background:repeating-conic-gradient(#ccc 0 25%,#eee 0 50%) 0 0/16px 16px}
 @media(max-width:1150px){body{display:block;height:auto;overflow:auto}main{grid-template-columns:180px minmax(0,1fr)}main>*{overflow:visible}.pvc{grid-column:1/-1}.pw{flex:none;height:70vh}}@media(max-width:700px){main{grid-template-columns:1fr}}
 #dlg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;display:flex;align-items:center;justify-content:center}.dbox{background:var(--pn);border:1px solid var(--bd);border-radius:10px;padding:12px;max-width:96vw;max-height:94vh;overflow:auto}.dmain{display:flex;gap:14px;flex-wrap:wrap}#dc{cursor:move;touch-action:none;max-width:100%;border:1px solid var(--bd);background:repeating-conic-gradient(#ccc 0 25%,#eee 0 50%) 0 0/12px 12px}.dctl{display:flex;flex-direction:column;gap:8px;width:230px}.dctl label{width:auto}.dctl input[type=range]{width:100%;padding:0}
+#ptb{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);align-items:center;gap:4px;margin-bottom:6px}#ptb .l{justify-self:start}#ptb .r{justify-self:end;display:flex;gap:4px}#ptb button{padding:3px 8px;height:26px}.cz{position:relative;width:14px;text-align:center;color:var(--mu)}.cz span{position:absolute;right:100%;margin-right:4px;white-space:nowrap;font-size:12px}
 </style></head><body>
 <header><b>Rosetta Designer</b><input id="nm" placeholder="Tasarım adı">
 <button data-t="r">Halka</button><button data-t="h">Yükseklikler</button><button data-t="o">Dış şerit</button><button data-t="i">İç şerit</button><button data-t="p">Desen</button>
@@ -55,8 +56,8 @@ button.pr,button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 <h3 style="margin-top:10px">Renk paleti</h3><div id="pl"></div>
 <h3 style="margin-top:10px">Ahşap deseni <small>(seçili renge uygulanır)</small></h3><div id="tx"></div></aside>
 <div class="col" id="dz"><div id="bl" class="col"></div></div>
-<div class="col pvc"><div class="p pvw"><h3>Önizleme <small>▲ sap yönü</small></h3><div class="pw" id="pw"><canvas id="pv"></canvas></div>
-<div class="row"><button id="rf">Yenile</button><label style="flex-direction:row;align-items:center;gap:6px;width:auto;height:28px"><input id="au" type="checkbox" checked>Otomatik yenile</label><label style="flex-direction:row;align-items:center;gap:6px;width:auto;height:28px" data-tip="Gitar sapı yönünden başlayarak merkezden ışınlar çizer (açı Önizleme Ayarları'nda)."><input id="ig" type="checkbox">Izgara</label><label style="flex-direction:row;align-items:center;gap:6px;width:auto;height:28px" data-tip="Dış şerit, desen ve iç şeridin tekrar (dilim) başlangıç/bitiş hizalarını gösterir."><input id="is" type="checkbox">Dilimler</label><label style="flex-direction:row;align-items:center;gap:6px;width:auto;height:28px" data-tip="İç ve dış çap (kesim) halkalarını çizer; taşma payı bu çizgilerin dışında kalır."><input id="ik" type="checkbox">Kesim</label></div><div class="row" id="zm"><span class="mu">Yakınlaştır:</span><button data-z="fit" class="on">Fit</button><button data-z="100">%100</button><button data-z="200">%200</button><button data-z="500">%500</button><button data-z="1000">%1000</button><button data-z="2000">%2000</button><button data-z="5000">%5000</button></div><div class="mu">%100 = ekranda gerçek boyut · yakınlaşınca sürükleyerek gezinin</div></div></div>
+<div class="col pvc"><div class="p pvw"><div id="ptb"><div class="l"><button data-pv="d" class="on">Tasarım önizleme</button></div><div class="cz"><span>sap yönü</span>▲</div><div class="r"><button data-pv="p" data-tip="Desen bölümüne Yükle ile eklenen resmin ölçeklenmiş, palet renklerine çevrilmemiş hâli.">Desen</button><button data-pv="o" data-tip="Dış şerit bölümüne Yükle ile eklenen resmin ölçeklenmiş, palet renklerine çevrilmemiş hâli.">Dış şerit</button><button data-pv="i" data-tip="İç şerit bölümüne Yükle ile eklenen resmin ölçeklenmiş, palet renklerine çevrilmemiş hâli.">İç şerit</button></div></div><div class="pw" id="pw"><canvas id="pv"></canvas></div>
+<div id="pvc"><div class="row"><button id="rf">Yenile</button><label style="flex-direction:row;align-items:center;gap:6px;width:auto;height:28px"><input id="au" type="checkbox" checked>Otomatik yenile</label><label style="flex-direction:row;align-items:center;gap:6px;width:auto;height:28px" data-tip="Gitar sapı yönünden başlayarak merkezden ışınlar çizer (açı Önizleme Ayarları'nda)."><input id="ig" type="checkbox">Izgara</label><label style="flex-direction:row;align-items:center;gap:6px;width:auto;height:28px" data-tip="Dış şerit, desen ve iç şeridin tekrar (dilim) başlangıç/bitiş hizalarını gösterir."><input id="is" type="checkbox">Dilimler</label><label style="flex-direction:row;align-items:center;gap:6px;width:auto;height:28px" data-tip="İç ve dış çap (kesim) halkalarını çizer; taşma payı bu çizgilerin dışında kalır."><input id="ik" type="checkbox">Kesim</label></div><div class="row" id="zm"><span class="mu">Yakınlaştır:</span><button data-z="fit" class="on">Fit</button><button data-z="100">%100</button><button data-z="200">%200</button><button data-z="500">%500</button><button data-z="1000">%1000</button><button data-z="2000">%2000</button><button data-z="5000">%5000</button></div><div class="mu">%100 = ekranda gerçek boyut · yakınlaşınca sürükleyerek gezinin</div></div></div></div>
 </main>
 <div id="dlg" hidden><div class="dbox"><h3>Resimden desen oluştur <small id="dt"></small></h3><div class="dmain"><canvas id="dc"></canvas>
 <div class="dctl"><span class="mu">Resmi sürükleyerek konumlandırın. Çerçeve, matrisin tamamıdır; çerçevenin içi desen olur.</span>
@@ -81,7 +82,7 @@ const fl=(x,y)=>{const dx=x+.5-37.5,dy=y+.5-33,d=Math.hypot(dx,dy),a=Math.atan2(
 if(d<5)return 17;if(d<pr*.55)return 20;if(d<pr)return 3;
 for(const[cx,cy]of[[12.5,50],[62.5,50],[12.5,15],[62.5,15]])if(((x-cx)/9)**2+((y-cy)/4.5)**2<1)return 5;
 for(const cx of[5,70])if(Math.hypot(x-cx,y-33)<3.2)return 6;return 10};
-return{ov:{grid:false,sl:false,kes:false,ga:30,gw:1,gc:'#3c78b4',sw:1,ci:'#ff8c00',co:'#ff8c00',cp:'#e02020',kw:1,kc:'#ff00ff'},name:'cicekler',Di:95,Do:135,gap:20,rot:0,bo:2,bi:2,mg:3,dpi:300,alpha:true,cur:3,pal:PAL.slice(),tex:TD.slice(),
+return{img:{},ov:{grid:false,sl:false,kes:false,ga:30,gw:1,gc:'#3c78b4',sw:1,ci:'#ff8c00',co:'#ff8c00',cp:'#e02020',kw:1,kc:'#ff00ff'},name:'cicekler',Di:95,Do:135,gap:20,rot:0,bo:2,bi:2,mg:3,dpi:300,alpha:true,cur:3,pal:PAL.slice(),tex:TD.slice(),
 h:{o:3.4,p:13.2,i:3.4},rec:['p','o','i'],s:{o:mk(.2,16,17,rope),p:mk(.2,75,66,fl),i:mk(.2,16,17,rope)}}}
 let S=def(),auto=true,fnEd=false,dl=null,tm,tab='r',hist=[],chg=false,cs={};
 (async()=>{try{dl=await claude.use('downloads')}catch(e){}})();
@@ -134,8 +135,11 @@ for(const[k,r0,r1,rm,col]of[['i',Ri-S.bi,Ri+h.i,Ri+h.i-h.i/2,O.ci],['o',Ro-h.o,R
 const per=S.s[k].W/rm;if(!(per>.0005))continue;x.strokeStyle=col;x.lineWidth=O.sw;x.beginPath();
 for(let n=Math.ceil(-rot/per),m=0;m<6000;n++,m++){const a=g2+rot+n*per;if(a>TP-g2+1e-9)break;const A=P(r0,a),B=P(r1,a);x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1])}x.stroke()}}
 if(O.grid){x.strokeStyle=O.gc;x.lineWidth=O.gw;x.beginPath();const st=Math.max(1,O.ga);for(let a=0;a<360-1e-6;a+=st){const B=P(Ro+S.bo,a*Math.PI/180);x.moveTo(ox,oy);x.lineTo(B[0],B[1])}x.stroke()}}
-let zoom='fit',vx=0,vy=0,drag=null;
-function draw(){const c=$('pv'),w=$('pw'),W=Math.max(100,w.clientWidth-2),H=Math.max(100,w.clientHeight-2),fit=zoom=='fit',
+const SRC={};let pvTab='d',zoom='fit',vx=0,vy=0,drag=null;
+function drawSrc(){const c=$('pv'),w=$('pw'),W=Math.max(100,w.clientWidth-2),H=Math.max(100,w.clientHeight-2);c.width=W;c.height=H;const x=c.getContext('2d'),s=SRC[pvTab];x.clearRect(0,0,W,H);
+if(!s){x.fillStyle=getComputedStyle(document.body).color;x.font='13px system-ui,sans-serif';x.textAlign='center';x.fillText('Bu bölüm için yüklenmiş resim yok. "Yükle" ile bir resim seçin.',W/2,H/2);return}
+const f=Math.min(W/s.width,H/s.height)*.96;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(s,(W-s.width*f)/2,(H-s.height*f)/2,s.width*f,s.height*f)}
+function draw(){if(pvTab!='d'){drawSrc();return}const c=$('pv'),w=$('pw'),W=Math.max(100,w.clientWidth-2),H=Math.max(100,w.clientHeight-2),fit=zoom=='fit',
 ppm=fit?Math.min(W,H)/(2*(S.Do/2+S.bo+S.mg)):96/25.4*zoom/100;
 render(c,ppm,!fit&&zoom>=500?1:2,S.mg,true,{w:W,h:H,cx:fit?0:vx,cy:fit?0:vy});if(S.ov.grid||S.ov.sl||S.ov.kes)overlay(c,ppm,fit?0:vx,fit?0:vy)}
 function upd(){if(!auto)return;clearTimeout(tm);tm=setTimeout(draw,60)}
@@ -158,6 +162,7 @@ save(slug(S.name)+'_'+{o:'dis-serit',p:'desen',i:'ic-serit'}[k]+'.png',await new
 $('im'+k).onclick=()=>$('if'+k).click();$('if'+k).onchange=e=>{const fi=e.target.files[0];e.target.value='';if(fi)fromImg(k,fi)};
 $('cl'+k).onclick=()=>{snap(k);S.s[k].c.fill(S.cur);drawEd(k);upd()};
 for(const fd of['cols','rows'])$(fd+k).onchange=e=>{setF(k,fd,e.target.value);sync()}}
+function restoreImgs(){for(const k of'opi'){delete SRC[k];const u=S.img[k];if(u){const I=new Image();I.onload=()=>{const C=mkc(I.width,I.height);C.x.drawImage(I,0,0);SRC[k]=C.c;if(pvTab==k)draw()};I.src=u}}if(pvTab!='d')draw()}
 const OV=[['okw','kw',1],['okc','kc'],['oga','ga',1],['ogw','gw',1],['ogc','gc'],['osw','sw',1],['oci','ci'],['oco','co'],['ocp','cp']];
 const mkc=(w,hh)=>{const c=document.createElement('canvas');c.width=w;c.height=hh;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';return{c,x}};
 let im=null;
@@ -181,7 +186,7 @@ $('dzm').oninput=e=>{im.zm=e.target.value/100;dlgDraw()};$('dsx').oninput=e=>{im
 $('dsy').oninput=e=>{im.sy=e.target.value/100;dlgDraw()};$('dra').oninput=e=>{im.a=+e.target.value;dlgDraw()};$('dq').onchange=()=>dlgDraw();
 $('dl1').onclick=()=>{im.a=nrm(im.a-90);dlgSet()};$('dr1').onclick=()=>{im.a=nrm(im.a+90);dlgSet()};
 $('drs').onclick=()=>{Object.assign(im,{ox:0,oy:0,a:0,zm:1,sx:1,sy:1});dlgSet()};
-$('dno').onclick=dclose;$('dok').onclick=()=>{const g=grid(),q=S.s[im.k],k=im.k;snap(k);q.c.set(g);dclose();drawEd(k);upd();say('Resimden dolduruldu')};
+$('dno').onclick=dclose;$('dok').onclick=()=>{const g=grid(),q=S.s[im.k],k=im.k,f=Math.max(1,Math.ceil(600/Math.max(q.cols,q.rows))),C=mkc(q.cols*f,q.rows*f);paint(C.x,f);SRC[k]=C.c;S.img[k]=C.c.toDataURL('image/webp',.9);snap(k);q.c.set(g);dclose();if(pvTab==k)draw();drawEd(k);upd();say('Resimden dolduruldu')};
 $('dc').onwheel=e=>{e.preventDefault();im.zm=Math.min(5,Math.max(.1,im.zm*(e.deltaY<0?1.1:1/1.1)));dlgSet()};
 let dg=null;$('dc').onpointerdown=e=>{dg={x:e.clientX,y:e.clientY};e.target.setPointerCapture(e.pointerId)};
 $('dc').onpointermove=e=>{if(!dg||!im)return;const r=$('dc').getBoundingClientRect(),f=im.pz*r.width/$('dc').width;im.ox+=(e.clientX-dg.x)/f;im.oy+=(e.clientY-dg.y)/f;dg={x:e.clientX,y:e.clientY};dlgDraw()};
@@ -222,8 +227,8 @@ $('tx').onclick=e=>{const i=e.target.dataset.x;if(i!=null&&S.cur){S.tex[S.cur]=+
 $('cs').onclick=()=>{if(ED(S.cur))$('pc').click()};
 $('pc').oninput=e=>{if(ED(S.cur)){S.pal[S.cur]=e.target.value;palUI();for(const k of'opi')drawEd(k);upd()}};
 addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||/INPUT/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(k=='z'&&!e.shiftKey){e.preventDefault();undo()}else if(k=='y'||(k=='z'&&e.shiftKey)){e.preventDefault();redoF()}});
-addEventListener('resize',()=>{for(const k of'opi')drawEd(k)});new ResizeObserver(()=>upd()).observe($('pw'));
-$('pv').onpointerdown=e=>{if(zoom=='fit')return;drag={x:e.clientX,y:e.clientY};e.target.setPointerCapture(e.pointerId);e.target.style.cursor='grabbing'};
+addEventListener('resize',()=>{for(const k of'opi')drawEd(k)});new ResizeObserver(()=>pvTab=='d'?upd():draw()).observe($('pw'));$('ptb').onclick=e=>{const k=e.target.dataset.pv;if(!k)return;pvTab=k;document.querySelectorAll('#ptb button').forEach(b=>b.classList.toggle('on',b.dataset.pv==k));$('pvc').hidden=k!='d';draw()};
+$('pv').onpointerdown=e=>{if(zoom=='fit'||pvTab!='d')return;drag={x:e.clientX,y:e.clientY};e.target.setPointerCapture(e.pointerId);e.target.style.cursor='grabbing'};
 $('pv').onpointermove=e=>{if(!drag)return;const q=96/25.4*zoom/100;vx-=(e.clientX-drag.x)/q;vy-=(e.clientY-drag.y)/q;drag.x=e.clientX;drag.y=e.clientY;draw()};
 $('pv').onpointerup=$('pv').onpointercancel=e=>{drag=null;e.target.style.cursor='grab'};
 /* PNG (dpi: pHYs) ve proje dosyası */
@@ -244,7 +249,7 @@ $('ld').onclick=()=>$('fl').click();
 $('fl').onchange=async e=>{const fi=e.target.files[0];e.target.value='';if(!fi)return;
 try{const o=JSON.parse(await fi.text()),n=def();for(const k of'opi'){const q=o.s[k];if(!q||q.c.length!=q.cols*q.rows)throw 0;q.c=Uint8Array.from(q.c)}
 if(!o.pal||o.pal.length!=21){const mp=[0,9,10,11,12,13,14,15,16,17,18,19,20,3,5,6],old=o.pal&&o.pal.length==16;for(const k of'opi')o.s[k].c=o.s[k].c.map(v=>old?(mp[v]||0):Math.min(v,20));o.pal=n.pal;o.tex=n.tex;o.cur=3}
-if(!o.tex||o.tex.length!=21)o.tex=n.tex;S=Object.assign(n,o);S.ov=Object.assign(def().ov,o.ov);hist=[];redo=[];fnEd=false;sync();say('Proje yüklendi')}catch(x){say('Geçersiz proje dosyası')}};
+if(!o.tex||o.tex.length!=21)o.tex=n.tex;S=Object.assign(n,o);S.ov=Object.assign(def().ov,o.ov);S.img=o.img||{};restoreImgs();hist=[];redo=[];fnEd=false;sync();say('Proje yüklendi')}catch(x){say('Geçersiz proje dosyası')}};
 const TIPS={un:'Son hamleyi geri alır (en fazla 30 adım, Ctrl+Z).',sv:'Tüm tasarımı ve parametreleri .rosetta.json proje dosyası olarak kaydeder.',ld:'Daha önce kaydedilmiş bir proje dosyasını açar.',rf:'Önizlemeyi şimdi günceller.',ex:'Halkayı seçilen çözünürlük ve alfa ayarıyla PNG olarak indirir.'};
 for(const k in TIPS)$(k).dataset.tip=TIPS[k];
 const TT={r:'İç/dış çap, sap boşluğu ve dairesel kaydırma',h:'Dış şerit, desen ve iç şerit yükseklikleri ile taşma payları',o:'Dış şerit matrisi (sütun/satır) ve ölçüleri',p:'Desen matrisi (sütun/satır) ve ölçüleri',i:'İç şerit matrisi (sütun/satır) ve ölçüleri',x:'PNG dışa aktarma ayarları'};
