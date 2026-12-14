@@ -44,7 +44,7 @@ Uygulama tek bir HTML dosyasıdır (`index.html`); derleme, sunucu ya da paket y
 | Yöntem | Adımlar |
 |---|---|
 | Yerel | `index.html` dosyasını tarayıcıda açın |
-| GitHub Pages | [https://aliosmanatik.github.io/rosettaDesigner/] |
+| GitHub Pages | https://aliosmanatik.github.io/rosettaDesigner/ |
 | Herhangi bir statik sunucu | `index.html` ile birlikte `rosetta designer.png` dosyasını aynı klasöre koyun |
 
 Modern bir tarayıcı (Chrome, Edge, Firefox, Safari güncel sürümleri) yeterlidir.
