@@ -46,9 +46,7 @@ Uygulama tek bir HTML dosyasıdır (`index.html`); derleme, sunucu ya da paket y
 |---|---|
 | Yerel | `index.html` dosyasını tarayıcıda açın |
 | GitHub Pages | https://aliosmanatik.github.io/rosettaDesigner/ |
-| Herhangi bir statik sunucu | `index.html` ile birlikte `rosetta designer.png` dosyasını aynı klasöre koyun |
-
-> README'deki ekran görüntüsünün görünmesi için `rosetta designer.png` dosyası `README.md` ile aynı klasörde olmalıdır. Dosya adında boşluk olduğundan, isterseniz `rosetta-designer.png` olarak yeniden adlandırıp README'deki bağlantıyı da güncelleyebilirsiniz.
+| Herhangi bir statik sunucu | `index.html` ile birlikte `rosetta designer.jpg` dosyasını aynı klasöre koyun |
 
 Modern bir tarayıcı (Chrome, Edge, Firefox, Safari güncel sürümleri) yeterlidir.
 
@@ -239,8 +237,6 @@ Dosya düz JSON'dur; kabaca şu alanları içerir:
 | `ov` | Izgara / Dilimler / Kesim açık-kapalı durumu ve ayarları |
 | `img` | Bölümlere yüklenen resimlerin ölçeklenmiş hâli (önizleme sekmeleri için, sıkıştırılmış görüntü verisi) |
 
-Eski sürümlerin 16 renkli projeleri açılırken yeni 21'li palete eşlenir.
-
 ## Dil seçimi (Türkçe / English)
 
 Üst menüde **Dil ayarı** düğmesi (Önizleme Ayarları'nın solunda) iki seçenekli bir panel açar: **Türkçe** ve **English**.
@@ -299,4 +295,4 @@ Eski sürümlerin 16 renkli projeleri açılırken yeni 21'li palete eşlenir.
 
 ## Lisans
 
-Bu depo için bir lisans seçip buraya ekleyin (örn. MIT).
+MIT
